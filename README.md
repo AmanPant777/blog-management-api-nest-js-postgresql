@@ -130,3 +130,11 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+
+
+npx prisma migrate dev --name add_fields_to_refresh_token
+
+
+npx prisma generate
+
+npx prisma studio

@@ -76,7 +76,7 @@ model RefreshToken {
   tokenHash String   @unique
   userId    String   @db.Uuid
   expiresAt DateTime
-  revokedAt DateTime
+  revokedAt DateTime?
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
