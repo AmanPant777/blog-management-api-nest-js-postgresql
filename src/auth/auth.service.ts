@@ -33,7 +33,7 @@ export class AuthService {
       data: {
         name: dto.name,
         email: dto.email,
-        password: dto.password,
+        password: passwordHash,
         profile: {
           create: {},
         },

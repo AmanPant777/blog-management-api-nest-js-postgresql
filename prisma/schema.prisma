@@ -3,6 +3,19 @@
 
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
+// ! It is designed to support a full-featured blogging platform where:
+// Users can register, log in and manage profiles.
+// Admins can manage users and permissions.
+// Authors and editors can create, update and publish blog posts.
+// Posts can belong to categories and have multiple tags.
+// Users can comment on posts and reply to comments.
+// Users can like and bookmark posts.
+// The application can track post views.
+// Users can upload images, videos and documents to AWS S3.
+// Authentication supports refresh tokens.
+// Let's understand it step by step, starting with the overall database architecture.
+
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
