@@ -134,7 +134,7 @@ export class PostsService {
     });
   }
 
-  async publish(postId: string, userId: string, isAdmin: false) {
+  async publish(postId: string, userId: string, isAdmin= false) {
     const post = await this.prisma.post.findUnique({
       where: { id: postId },
     });
