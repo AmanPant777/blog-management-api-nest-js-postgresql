@@ -8,11 +8,12 @@ import { UsersModule } from './users/users.module';
 import { PostsModule } from './posts/posts.module';
 import { CategoriesModule } from './categories/categories.module';
 import { TagsModule } from './tags/tags.module';
+import { CommentsModule } from './comments/comments.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({isGlobal:true}),
-    AuthModule,PrismaModule, UsersModule, PostsModule, CategoriesModule, TagsModule],
+    AuthModule,PrismaModule, UsersModule, PostsModule, CategoriesModule, TagsModule, CommentsModule],
   controllers: [AppController],
   providers: [AppService],
 })
