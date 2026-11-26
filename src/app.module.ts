@@ -9,11 +9,12 @@ import { PostsModule } from './posts/posts.module';
 import { CategoriesModule } from './categories/categories.module';
 import { TagsModule } from './tags/tags.module';
 import { CommentsModule } from './comments/comments.module';
+import { EngagementModule } from './engagement/engagement.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({isGlobal:true}),
-    AuthModule,PrismaModule, UsersModule, PostsModule, CategoriesModule, TagsModule, CommentsModule],
+    AuthModule,PrismaModule, UsersModule, PostsModule, CategoriesModule, TagsModule, CommentsModule, EngagementModule],
   controllers: [AppController],
   providers: [AppService],
 })
