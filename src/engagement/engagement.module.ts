@@ -4,6 +4,7 @@ import { EngagementService } from './engagement.service';
 
 @Module({
   controllers: [EngagementController],
-  providers: [EngagementService]
+  providers: [EngagementService],
+  exports:[EngagementService]
 })
 export class EngagementModule {}
