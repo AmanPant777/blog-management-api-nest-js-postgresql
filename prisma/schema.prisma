@@ -214,7 +214,7 @@ model Media {
     mimeType String
     size Int 
     s3Key String @unique
-    url String
+    url String?
     type MediaType @default(IMAGE)
     userId String @db.Uuid
     postId String? @db.Uuid

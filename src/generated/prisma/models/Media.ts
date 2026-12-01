@@ -228,7 +228,7 @@ export type MediaGroupByOutputType = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url: string | null
   type: $Enums.MediaType
   userId: string
   postId: string | null
@@ -266,7 +266,7 @@ export type MediaWhereInput = {
   mimeType?: Prisma.StringFilter<"Media"> | string
   size?: Prisma.IntFilter<"Media"> | number
   s3Key?: Prisma.StringFilter<"Media"> | string
-  url?: Prisma.StringFilter<"Media"> | string
+  url?: Prisma.StringNullableFilter<"Media"> | string | null
   type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
   userId?: Prisma.UuidFilter<"Media"> | string
   postId?: Prisma.UuidNullableFilter<"Media"> | string | null
@@ -283,7 +283,7 @@ export type MediaOrderByWithRelationInput = {
   mimeType?: Prisma.SortOrder
   size?: Prisma.SortOrder
   s3Key?: Prisma.SortOrder
-  url?: Prisma.SortOrder
+  url?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -303,7 +303,7 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   originalName?: Prisma.StringFilter<"Media"> | string
   mimeType?: Prisma.StringFilter<"Media"> | string
   size?: Prisma.IntFilter<"Media"> | number
-  url?: Prisma.StringFilter<"Media"> | string
+  url?: Prisma.StringNullableFilter<"Media"> | string | null
   type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
   userId?: Prisma.UuidFilter<"Media"> | string
   postId?: Prisma.UuidNullableFilter<"Media"> | string | null
@@ -320,7 +320,7 @@ export type MediaOrderByWithAggregationInput = {
   mimeType?: Prisma.SortOrder
   size?: Prisma.SortOrder
   s3Key?: Prisma.SortOrder
-  url?: Prisma.SortOrder
+  url?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -343,7 +343,7 @@ export type MediaScalarWhereWithAggregatesInput = {
   mimeType?: Prisma.StringWithAggregatesFilter<"Media"> | string
   size?: Prisma.IntWithAggregatesFilter<"Media"> | number
   s3Key?: Prisma.StringWithAggregatesFilter<"Media"> | string
-  url?: Prisma.StringWithAggregatesFilter<"Media"> | string
+  url?: Prisma.StringNullableWithAggregatesFilter<"Media"> | string | null
   type?: Prisma.EnumMediaTypeWithAggregatesFilter<"Media"> | $Enums.MediaType
   userId?: Prisma.UuidWithAggregatesFilter<"Media"> | string
   postId?: Prisma.UuidNullableWithAggregatesFilter<"Media"> | string | null
@@ -358,7 +358,7 @@ export type MediaCreateInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -373,7 +373,7 @@ export type MediaUncheckedCreateInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   userId: string
   postId?: string | null
@@ -388,7 +388,7 @@ export type MediaUpdateInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -403,7 +403,7 @@ export type MediaUncheckedUpdateInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -418,7 +418,7 @@ export type MediaCreateManyInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   userId: string
   postId?: string | null
@@ -433,7 +433,7 @@ export type MediaUpdateManyMutationInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -446,7 +446,7 @@ export type MediaUncheckedUpdateManyInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -612,7 +612,7 @@ export type MediaCreateWithoutUserInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -626,7 +626,7 @@ export type MediaUncheckedCreateWithoutUserInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   postId?: string | null
   createdAt?: Date | string
@@ -669,7 +669,7 @@ export type MediaScalarWhereInput = {
   mimeType?: Prisma.StringFilter<"Media"> | string
   size?: Prisma.IntFilter<"Media"> | number
   s3Key?: Prisma.StringFilter<"Media"> | string
-  url?: Prisma.StringFilter<"Media"> | string
+  url?: Prisma.StringNullableFilter<"Media"> | string | null
   type?: Prisma.EnumMediaTypeFilter<"Media"> | $Enums.MediaType
   userId?: Prisma.UuidFilter<"Media"> | string
   postId?: Prisma.UuidNullableFilter<"Media"> | string | null
@@ -684,7 +684,7 @@ export type MediaCreateWithoutPostInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -698,7 +698,7 @@ export type MediaUncheckedCreateWithoutPostInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   userId: string
   createdAt?: Date | string
@@ -738,7 +738,7 @@ export type MediaCreateManyUserInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   postId?: string | null
   createdAt?: Date | string
@@ -752,7 +752,7 @@ export type MediaUpdateWithoutUserInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -766,7 +766,7 @@ export type MediaUncheckedUpdateWithoutUserInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   postId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -780,7 +780,7 @@ export type MediaUncheckedUpdateManyWithoutUserInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   postId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -794,7 +794,7 @@ export type MediaCreateManyPostInput = {
   mimeType: string
   size: number
   s3Key: string
-  url: string
+  url?: string | null
   type?: $Enums.MediaType
   userId: string
   createdAt?: Date | string
@@ -808,7 +808,7 @@ export type MediaUpdateWithoutPostInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -822,7 +822,7 @@ export type MediaUncheckedUpdateWithoutPostInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -836,7 +836,7 @@ export type MediaUncheckedUpdateManyWithoutPostInput = {
   mimeType?: Prisma.StringFieldUpdateOperationsInput | string
   size?: Prisma.IntFieldUpdateOperationsInput | number
   s3Key?: Prisma.StringFieldUpdateOperationsInput | string
-  url?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -938,7 +938,7 @@ export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     mimeType: string
     size: number
     s3Key: string
-    url: string
+    url: string | null
     type: $Enums.MediaType
     userId: string
     postId: string | null
