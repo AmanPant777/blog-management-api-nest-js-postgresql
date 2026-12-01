@@ -8,14 +8,16 @@ import {
   Param,
   Req,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { PostsService } from './posts.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CreatePostDto } from './dto/create-post.dto';
+import { SearchPostDto } from './dto/search-post.dto';
 
 @Controller('posts')
 export class PostsController {
-  constructor(private postsService: PostsService) {}
+  constructor(private postsService: PostsService) { }
 
   @Post()
   @UseGuards(JwtAuthGuard)
@@ -32,6 +34,11 @@ export class PostsController {
   @UseGuards(JwtAuthGuard)
   findMyPosts(@Req() req: any) {
     return this.postsService.findMyPosts(req.user.id);
+  }
+
+  @Get('search')
+  search(@Query() dto: SearchPostDto) {
+    return this.postsService.searchPosts(dto)
   }
 
   @Get(':slug')

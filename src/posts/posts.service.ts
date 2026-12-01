@@ -7,9 +7,10 @@ import { PrismaService } from '../prisma/prisma.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import slugify from 'slugify';
 import { PostStatus } from '../generated/prisma/client';
+import { SearchPostDto } from './dto/search-post.dto';
 @Injectable()
 export class PostsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService) { }
 
   async create(userId: string, dto: CreatePostDto) {
     const slug = slugify(dto.title, { lower: true, strict: true });
@@ -134,7 +135,7 @@ export class PostsService {
     });
   }
 
-  async publish(postId: string, userId: string, isAdmin= false) {
+  async publish(postId: string, userId: string, isAdmin = false) {
     const post = await this.prisma.post.findUnique({
       where: { id: postId },
     });
@@ -164,5 +165,48 @@ export class PostsService {
     return this.prisma.post.delete({
       where: { id: postId },
     });
+  }
+  async searchPosts(dto: SearchPostDto) {
+    const { search, categoryId, tagId, page = 1, limit = 10, sort = 'newest' } = dto
+    const where = {
+      status: "PUBLISHED" as const,
+      publishedAt: { lte: new Date() },
+      ...(search && {
+        OR: [
+          { title: { contains: search, mode: 'insensitive' as const } },
+          { content: { contains: search, mode: "insensitive" as const } }
+        ]
+      }),
+      ...(categoryId && { categoryId }),
+      ...(tagId && { tags: { some: { tagId } } })
+    }
+    const orderBy = sort === 'popular' ? { viewsCount: 'desc' as const } : sort === 'oldest' ? { publishedAt: 'asc' as const } : { publishedAt: 'desc' as const }
+
+    const [posts, total] = await Promise.all([
+      this.prisma.post.findMany({
+        where,
+        skip: (page - 1) * limit,
+        take: limit,
+        orderBy,
+        include: {
+          author: {
+            select: { id: true, name: true }
+          },
+          category: true,
+          tags: { include: { tag: true } }
+        }
+      }),
+      this.prisma.post.count({ where })
+    ])
+    return {
+      data: posts,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+        hasNextPage: page * limit < total
+      }
+    }
   }
 }
