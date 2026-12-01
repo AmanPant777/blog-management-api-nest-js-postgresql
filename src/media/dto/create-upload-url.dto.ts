@@ -27,7 +27,7 @@ export class CreateUploadUrlDto {
   @Max(10 * 1024 * 1024)
   size: number;
 
-  @IsEnum(MediaType)
+  @IsEnum(MediaType) // 10 Mb Maximum Size
   type: MediaType;
 
   @IsOptional()
