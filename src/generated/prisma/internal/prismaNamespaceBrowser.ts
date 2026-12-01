@@ -224,7 +224,8 @@ export const MediaScalarFieldEnum = {
   type: 'type',
   userId: 'userId',
   postId: 'postId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type MediaScalarFieldEnum = (typeof MediaScalarFieldEnum)[keyof typeof MediaScalarFieldEnum]

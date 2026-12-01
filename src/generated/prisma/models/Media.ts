@@ -46,6 +46,7 @@ export type MediaMinAggregateOutputType = {
   userId: string | null
   postId: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type MediaMaxAggregateOutputType = {
@@ -60,6 +61,7 @@ export type MediaMaxAggregateOutputType = {
   userId: string | null
   postId: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type MediaCountAggregateOutputType = {
@@ -74,6 +76,7 @@ export type MediaCountAggregateOutputType = {
   userId: number
   postId: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -98,6 +101,7 @@ export type MediaMinAggregateInputType = {
   userId?: true
   postId?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type MediaMaxAggregateInputType = {
@@ -112,6 +116,7 @@ export type MediaMaxAggregateInputType = {
   userId?: true
   postId?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type MediaCountAggregateInputType = {
@@ -126,6 +131,7 @@ export type MediaCountAggregateInputType = {
   userId?: true
   postId?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -227,6 +233,7 @@ export type MediaGroupByOutputType = {
   userId: string
   postId: string | null
   createdAt: Date
+  updatedAt: Date
   _count: MediaCountAggregateOutputType | null
   _avg: MediaAvgAggregateOutputType | null
   _sum: MediaSumAggregateOutputType | null
@@ -264,6 +271,7 @@ export type MediaWhereInput = {
   userId?: Prisma.UuidFilter<"Media"> | string
   postId?: Prisma.UuidNullableFilter<"Media"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   post?: Prisma.XOR<Prisma.PostNullableScalarRelationFilter, Prisma.PostWhereInput> | null
 }
@@ -280,6 +288,7 @@ export type MediaOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   post?: Prisma.PostOrderByWithRelationInput
 }
@@ -299,6 +308,7 @@ export type MediaWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.UuidFilter<"Media"> | string
   postId?: Prisma.UuidNullableFilter<"Media"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Media"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   post?: Prisma.XOR<Prisma.PostNullableScalarRelationFilter, Prisma.PostWhereInput> | null
 }, "id" | "s3Key">
@@ -315,6 +325,7 @@ export type MediaOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.MediaCountOrderByAggregateInput
   _avg?: Prisma.MediaAvgOrderByAggregateInput
   _max?: Prisma.MediaMaxOrderByAggregateInput
@@ -337,6 +348,7 @@ export type MediaScalarWhereWithAggregatesInput = {
   userId?: Prisma.UuidWithAggregatesFilter<"Media"> | string
   postId?: Prisma.UuidNullableWithAggregatesFilter<"Media"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Media"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Media"> | Date | string
 }
 
 export type MediaCreateInput = {
@@ -347,8 +359,9 @@ export type MediaCreateInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   createdAt?: Date | string
+  updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMediaInput
   post?: Prisma.PostCreateNestedOneWithoutMediaInput
 }
@@ -361,10 +374,11 @@ export type MediaUncheckedCreateInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   userId: string
   postId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type MediaUpdateInput = {
@@ -377,6 +391,7 @@ export type MediaUpdateInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMediaNestedInput
   post?: Prisma.PostUpdateOneWithoutMediaNestedInput
 }
@@ -393,6 +408,7 @@ export type MediaUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MediaCreateManyInput = {
@@ -403,10 +419,11 @@ export type MediaCreateManyInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   userId: string
   postId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type MediaUpdateManyMutationInput = {
@@ -419,6 +436,7 @@ export type MediaUpdateManyMutationInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MediaUncheckedUpdateManyInput = {
@@ -433,6 +451,7 @@ export type MediaUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   postId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MediaListRelationFilter = {
@@ -457,6 +476,7 @@ export type MediaCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type MediaAvgOrderByAggregateInput = {
@@ -475,6 +495,7 @@ export type MediaMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type MediaMinOrderByAggregateInput = {
@@ -489,6 +510,7 @@ export type MediaMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   postId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type MediaSumOrderByAggregateInput = {
@@ -591,8 +613,9 @@ export type MediaCreateWithoutUserInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   createdAt?: Date | string
+  updatedAt?: Date | string
   post?: Prisma.PostCreateNestedOneWithoutMediaInput
 }
 
@@ -604,9 +627,10 @@ export type MediaUncheckedCreateWithoutUserInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   postId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type MediaCreateOrConnectWithoutUserInput = {
@@ -650,6 +674,7 @@ export type MediaScalarWhereInput = {
   userId?: Prisma.UuidFilter<"Media"> | string
   postId?: Prisma.UuidNullableFilter<"Media"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Media"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Media"> | Date | string
 }
 
 export type MediaCreateWithoutPostInput = {
@@ -660,8 +685,9 @@ export type MediaCreateWithoutPostInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   createdAt?: Date | string
+  updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutMediaInput
 }
 
@@ -673,9 +699,10 @@ export type MediaUncheckedCreateWithoutPostInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   userId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type MediaCreateOrConnectWithoutPostInput = {
@@ -712,9 +739,10 @@ export type MediaCreateManyUserInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   postId?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type MediaUpdateWithoutUserInput = {
@@ -727,6 +755,7 @@ export type MediaUpdateWithoutUserInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   post?: Prisma.PostUpdateOneWithoutMediaNestedInput
 }
 
@@ -741,6 +770,7 @@ export type MediaUncheckedUpdateWithoutUserInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   postId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MediaUncheckedUpdateManyWithoutUserInput = {
@@ -754,6 +784,7 @@ export type MediaUncheckedUpdateManyWithoutUserInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   postId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MediaCreateManyPostInput = {
@@ -764,9 +795,10 @@ export type MediaCreateManyPostInput = {
   size: number
   s3Key: string
   url: string
-  type: $Enums.MediaType
+  type?: $Enums.MediaType
   userId: string
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type MediaUpdateWithoutPostInput = {
@@ -779,6 +811,7 @@ export type MediaUpdateWithoutPostInput = {
   url?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutMediaNestedInput
 }
 
@@ -793,6 +826,7 @@ export type MediaUncheckedUpdateWithoutPostInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type MediaUncheckedUpdateManyWithoutPostInput = {
@@ -806,6 +840,7 @@ export type MediaUncheckedUpdateManyWithoutPostInput = {
   type?: Prisma.EnumMediaTypeFieldUpdateOperationsInput | $Enums.MediaType
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -822,6 +857,7 @@ export type MediaSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   userId?: boolean
   postId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   post?: boolean | Prisma.Media$postArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
@@ -838,6 +874,7 @@ export type MediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   userId?: boolean
   postId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   post?: boolean | Prisma.Media$postArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
@@ -854,6 +891,7 @@ export type MediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   userId?: boolean
   postId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   post?: boolean | Prisma.Media$postArgs<ExtArgs>
 }, ExtArgs["result"]["media"]>
@@ -870,9 +908,10 @@ export type MediaSelectScalar = {
   userId?: boolean
   postId?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fileName" | "originalName" | "mimeType" | "size" | "s3Key" | "url" | "type" | "userId" | "postId" | "createdAt", ExtArgs["result"]["media"]>
+export type MediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "fileName" | "originalName" | "mimeType" | "size" | "s3Key" | "url" | "type" | "userId" | "postId" | "createdAt" | "updatedAt", ExtArgs["result"]["media"]>
 export type MediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   post?: boolean | Prisma.Media$postArgs<ExtArgs>
@@ -904,6 +943,7 @@ export type $MediaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     userId: string
     postId: string | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["media"]>
   composites: {}
 }
@@ -1340,6 +1380,7 @@ export interface MediaFieldRefs {
   readonly userId: Prisma.FieldRef<"Media", 'String'>
   readonly postId: Prisma.FieldRef<"Media", 'String'>
   readonly createdAt: Prisma.FieldRef<"Media", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Media", 'DateTime'>
 }
     
 
