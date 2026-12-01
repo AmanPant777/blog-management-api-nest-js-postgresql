@@ -10,11 +10,12 @@ import { CategoriesModule } from './categories/categories.module';
 import { TagsModule } from './tags/tags.module';
 import { CommentsModule } from './comments/comments.module';
 import { EngagementModule } from './engagement/engagement.module';
+import { MediaModule } from './media/media.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({isGlobal:true}),
-    AuthModule,PrismaModule, UsersModule, PostsModule, CategoriesModule, TagsModule, CommentsModule, EngagementModule],
+    AuthModule,PrismaModule, UsersModule, PostsModule, CategoriesModule, TagsModule, CommentsModule, EngagementModule, MediaModule],
   controllers: [AppController],
   providers: [AppService],
 })
