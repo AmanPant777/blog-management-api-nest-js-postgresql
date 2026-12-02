@@ -5,6 +5,7 @@ import { S3Service } from './s3.service';
 
 @Module({
   controllers: [MediaController],
-  providers: [MediaService,S3Service]
+  providers: [MediaService,S3Service],
+  exports: [S3Service],
 })
 export class MediaModule {}

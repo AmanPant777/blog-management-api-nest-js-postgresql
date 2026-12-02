@@ -8,9 +8,14 @@ import { CreatePostDto } from './dto/create-post.dto';
 import slugify from 'slugify';
 import { PostStatus } from '../generated/prisma/client';
 import { SearchPostDto } from './dto/search-post.dto';
+import { S3Service } from '../media/s3.service';
+
 @Injectable()
 export class PostsService {
-  constructor(private prisma: PrismaService) { }
+  constructor(
+    private prisma: PrismaService,
+    private s3Service: S3Service,
+  ) {}
 
   async create(userId: string, dto: CreatePostDto) {
     const slug = slugify(dto.title, { lower: true, strict: true });
@@ -45,7 +50,7 @@ export class PostsService {
   }
 
   async findPublished() {
-    return this.prisma.post.findMany({
+    const posts = await this.prisma.post.findMany({
       where: {
         status: PostStatus.PUBLISHED,
         publishedAt: { lte: new Date() },
@@ -57,6 +62,7 @@ export class PostsService {
             name: true,
           },
         },
+        media: true,
         category: true,
         tags: { include: { tag: true } },
       },
@@ -64,6 +70,26 @@ export class PostsService {
         publishedAt: 'desc',
       },
     });
+    if (!posts) {
+      throw new NotFoundException('Post not found');
+    }
+    const postsWithMedia = await Promise.all(
+      posts.map(async (post) => {
+        const mediaWithUrls = await Promise.all(
+          post.media.map(async (media) => ({
+            ...media,
+            downloadUrl: await this.s3Service.getDownloadUrl(media.s3Key),
+          })),
+        );
+
+        return {
+          ...post,
+          media: mediaWithUrls,
+        };
+      }),
+    );
+
+    return postsWithMedia;
   }
 
   async findBySlug(slug: string) {
@@ -167,20 +193,32 @@ export class PostsService {
     });
   }
   async searchPosts(dto: SearchPostDto) {
-    const { search, categoryId, tagId, page = 1, limit = 10, sort = 'newest' } = dto
+    const {
+      search,
+      categoryId,
+      tagId,
+      page = 1,
+      limit = 10,
+      sort = 'newest',
+    } = dto;
     const where = {
-      status: "PUBLISHED" as const,
+      status: 'PUBLISHED' as const,
       publishedAt: { lte: new Date() },
       ...(search && {
         OR: [
           { title: { contains: search, mode: 'insensitive' as const } },
-          { content: { contains: search, mode: "insensitive" as const } }
-        ]
+          { content: { contains: search, mode: 'insensitive' as const } },
+        ],
       }),
       ...(categoryId && { categoryId }),
-      ...(tagId && { tags: { some: { tagId } } })
-    }
-    const orderBy = sort === 'popular' ? { viewsCount: 'desc' as const } : sort === 'oldest' ? { publishedAt: 'asc' as const } : { publishedAt: 'desc' as const }
+      ...(tagId && { tags: { some: { tagId } } }),
+    };
+    const orderBy =
+      sort === 'popular'
+        ? { viewsCount: 'desc' as const }
+        : sort === 'oldest'
+          ? { publishedAt: 'asc' as const }
+          : { publishedAt: 'desc' as const };
 
     const [posts, total] = await Promise.all([
       this.prisma.post.findMany({
@@ -190,14 +228,14 @@ export class PostsService {
         orderBy,
         include: {
           author: {
-            select: { id: true, name: true }
+            select: { id: true, name: true },
           },
           category: true,
-          tags: { include: { tag: true } }
-        }
+          tags: { include: { tag: true } },
+        },
       }),
-      this.prisma.post.count({ where })
-    ])
+      this.prisma.post.count({ where }),
+    ]);
     return {
       data: posts,
       pagination: {
@@ -205,8 +243,8 @@ export class PostsService {
         page,
         limit,
         totalPages: Math.ceil(total / limit),
-        hasNextPage: page * limit < total
-      }
-    }
+        hasNextPage: page * limit < total,
+      },
+    };
   }
 }
